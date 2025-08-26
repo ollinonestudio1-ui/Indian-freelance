@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wallet</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<nav>
+<h1>Freelance App</h1>
+<ul>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="wallet.html">Wallet</a></li>
+<li><a href="profile.html">Profile</a></li>
+</ul>
+</nav>
+<div class="container">
+<h2>Wallet</h2>
+<p>Balance: <span id="balance">$0</span></p>
+<ul id="transactionsList"></ul>
+</div>
+<script>
+async function loadWallet(){
+  const uid=localStorage.getItem("uid");
+  const snapshot=await db.collection("wallet").where("userId","==",uid).get();
+  let total=0;
+  const list=document.getElementById("transactionsList");
+  list.innerHTML="";
+  snapshot.forEach(doc=>{
+    list.innerHTML+=`<li class="card">${doc.data().type}: $${doc.data().amount}</li>`;
+    total+=doc.data().amount;
+  });
+  document.getElementById("balance").innerText=total;
+}
+loadWallet();
+</script>
+</body>
+</html>

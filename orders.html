@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Orders</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<nav>
+<h1>Freelance App</h1>
+<ul>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="orders.html">Orders</a></li>
+<li><a href="gigs.html">Gigs</a></li>
+</ul>
+</nav>
+<div class="container">
+<h2>Your Orders</h2>
+<ul id="ordersList"></ul>
+</div>
+<script>
+async function loadOrders(){
+  const uid=localStorage.getItem("uid");
+  const snapshot=await db.collection("orders").where("clientId","==",uid).get();
+  const list=document.getElementById("ordersList");
+  snapshot.forEach(doc=>{
+    list.innerHTML+=`<li class="card">Order: ${doc.data().gigTitle} Status: ${doc.data().status}</li>`;
+  });
+}
+loadOrders();
+</script>
+</body>
+</html>

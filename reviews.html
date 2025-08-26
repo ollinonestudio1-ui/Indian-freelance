@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reviews</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<nav>
+<h1>Freelance App</h1>
+<ul>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="reviews.html">Reviews</a></li>
+<li><a href="profile.html">Profile</a></li>
+</ul>
+</nav>
+<div class="container">
+<h2>User Reviews</h2>
+<ul id="reviewsList"></ul>
+</div>
+<script>
+async function loadReviews(){
+  const snapshot=await db.collection("reviews").get();
+  const list=document.getElementById("reviewsList");
+  snapshot.forEach(doc=>{list.innerHTML+=`<li class="card">${doc.data().text}</li>`;});
+}
+loadReviews();
+</script>
+</body>
+</html>

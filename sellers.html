@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sellers</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<nav>
+<h1>Freelance App</h1>
+<ul>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="sellers.html">Sellers</a></li>
+<li><a href="gigs.html">Gigs</a></li>
+</ul>
+</nav>
+<div class="container">
+<h2>Sellers</h2>
+<ul id="sellersList"></ul>
+</div>
+<script>
+async function loadSellers(){
+  const snapshot = await db.collection("users").get();
+  const sellersList=document.getElementById("sellersList");
+  snapshot.forEach(doc=>{
+    const li=document.createElement("li");
+    li.className="card";
+    li.innerHTML=`${doc.data().name || doc.data().email} <button onclick="callUser('${doc.data().phone||''}')">Call</button>`;
+    sellersList.appendChild(li);
+  });
+}
+loadSellers();
+</script>
+</body>
+</html>

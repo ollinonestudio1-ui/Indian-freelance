@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Signup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      width: 320px;
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .toggle-link {
+      margin-top: 10px;
+      display: block;
+      color: #007BFF;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 id="formTitle">Login</h2>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <input type="file" id="photoUpload" style="display:none;" />
+    <button onclick="submitForm()">Submit</button>
+    <span class="toggle-link" onclick="toggleForm()">Switch to Signup</span>
+  </div>
+
+  <script>
+    // ✅ Initialize at the top
+    let isLogin = true;
+
+    function toggleForm() {
+      isLogin = !isLogin;
+      document.getElementById("formTitle").innerText = isLogin ? "Login" : "Signup";
+      document.querySelector(".toggle-link").innerText = isLogin ? "Switch to Signup" : "Switch to Login";
+      document.getElementById("photoUpload").style.display = isLogin ? "none" : "block";
+    }
+
+    function submitForm() {
+      let username = document.getElementById("username").value;
+      let password = document.getElementById("password").value;
+
+      if (isLogin) {
+        alert("Logging in with Username: " + username);
+        console.log("Login ->", username, password);
+      } else {
+        let photo = document.getElementById("photoUpload").files[0];
+        alert("Signing up with Username: " + username + (photo ? " and a photo." : ""));
+        console.log("Signup ->", username, password, photo);
+      }
+    }
+  </script>
+</body>
+</html>

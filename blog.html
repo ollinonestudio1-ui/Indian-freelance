@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blog</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<nav>
+<h1>Freelance App</h1>
+<ul>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="about.html">About</a></li>
+</ul>
+</nav>
+<div class="container">
+<h2>Blog</h2>
+<ul id="blogList"></ul>
+</div>
+<script>
+async function loadBlog(){
+  const snapshot=await db.collection("blog").get();
+  const list=document.getElementById("blogList");
+  snapshot.forEach(doc=>{list.innerHTML+=`<li class="card">${doc.data().title}</li>`;});
+}
+loadBlog();
+</script>
+</body>
+</html>

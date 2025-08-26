@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<nav>
+<h1>Freelance App</h1>
+<ul>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="support.html">Support</a></li>
+</ul>
+</nav>
+<div class="container">
+<h2>Contact Us</h2>
+<input type="text" id="contactName" placeholder="Your Name">
+<input type="email" id="contactEmail" placeholder="Your Email">
+<textarea id="contactMessage" placeholder="Message"></textarea>
+<button onclick="sendContact()">Send Message</button>
+<button onclick="window.location.href='tel:1800123456'">Call Us</button>
+</div>
+<script>
+async function sendContact(){
+  const name=document.getElementById("contactName").value;
+  const email=document.getElementById("contactEmail").value;
+  const message=document.getElementById("contactMessage").value;
+  if(!name || !email || !message){alert("Fill all fields!"); return;}
+  await db.collection("contacts").add({name,email,message,timestamp:new Date()});
+  alert("Message Sent!");
+}
+</script>
+</body>
+</html>

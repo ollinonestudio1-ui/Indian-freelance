@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Notifications</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<nav>
+<h1>Freelance App</h1>
+<ul>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="notifications.html">Notifications</a></li>
+<li><a href="profile.html">Profile</a></li>
+</ul>
+</nav>
+<div class="container">
+<h2>Notifications</h2>
+<ul id="notifList"></ul>
+</div>
+<script>
+async function loadNotifications(){
+  const uid=localStorage.getItem("uid");
+  const snapshot=await db.collection("notifications").where("userId","==",uid).get();
+  const list=document.getElementById("notifList");
+  snapshot.forEach(doc=>{list.innerHTML+=`<li class="card">${doc.data().text}</li>`;});
+}
+loadNotifications();
+</script>
+</body>
+</html>

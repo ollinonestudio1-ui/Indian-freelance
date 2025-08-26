@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<nav>
+<h1>Freelance App</h1>
+<ul>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="sellers.html">Sellers</a></li>
+<li><a href="gigs.html">Gigs</a></li>
+<li><a href="orders.html">Orders</a></li>
+<li><a href="chat.html">Chat</a></li>
+<li><a href="wallet.html">Wallet</a></li>
+<li><a href="profile.html">Profile</a></li>
+<li><a href="settings.html">Settings</a></li>
+</ul>
+</nav>
+<div class="container">
+<h2>Dashboard</h2>
+<p>Welcome <span id="userEmail"></span></p>
+<button onclick="logout()">Logout</button>
+<h3>Your Gigs</h3>
+<ul id="gigsList"></ul>
+<input type="text" id="gigTitle" placeholder="New Gig Title">
+<button onclick="addGig()">Add Gig</button>
+</div>
+<script>loadGigs();</script>
+</body>
+</html>

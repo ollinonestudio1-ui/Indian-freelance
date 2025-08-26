@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Messages Overview</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<nav>
+<h1>Freelance App</h1>
+<ul>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="messages.html">Messages</a></li>
+<li><a href="chat.html">Chat</a></li>
+</ul>
+</nav>
+<div class="container">
+<h2>Messages Overview</h2>
+<ul id="messagesOverview"></ul>
+</div>
+<script>
+async function loadMessageOverview(){
+  const uid=localStorage.getItem("uid");
+  const snapshot=await db.collection("messages").where("participants","array-contains",uid).get();
+  const list=document.getElementById("messagesOverview");
+  snapshot.forEach(doc=>{
+    const data=doc.data();
+    list.innerHTML+=`<li class="card">Chat with ${data.participants.filter(p=>p!==uid).join(", ")}</li>`;
+  });
+}
+loadMessageOverview();
+</script>
+</body>
+</html>
